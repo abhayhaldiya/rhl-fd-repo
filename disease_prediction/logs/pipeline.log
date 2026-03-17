@@ -1,0 +1,298 @@
+2026-03-17 16:20:21,989 [INFO] pipeline — No data path provided — generating synthetic patient data.
+2026-03-17 16:20:22,084 [INFO] pipeline — Target column present: True
+2026-03-17 16:20:22,085 [INFO] pipeline — Starting preprocessing...
+2026-03-17 16:20:22,085 [INFO] preprocessor — Schema validation passed.
+2026-03-17 16:20:22,097 [INFO] preprocessor — Feature engineering complete.
+2026-03-17 16:20:22,101 [INFO] preprocessor — Encoded gender into columns: ['gender_Female', 'gender_Male', 'gender_Other']
+2026-03-17 16:20:22,114 [INFO] preprocessor — Encoded 'symptoms' into 9 binary columns.
+2026-03-17 16:20:22,127 [INFO] preprocessor — Encoded 'medical_history' into 8 binary columns.
+2026-03-17 16:20:22,144 [INFO] preprocessor — Fitted and applied StandardScaler to ['age', 'blood_pressure', 'heart_rate', 'glucose_level', 'cholesterol', 'health_risk_score', 'bp_hr_ratio', 'glucose_cholesterol_product']
+2026-03-17 16:20:22,145 [INFO] preprocessor — Preprocessing complete. Shape: (1000, 42)
+2026-03-17 16:20:22,148 [INFO] pipeline — Scaler saved to outputs/models\scaler.pkl
+2026-03-17 16:20:22,148 [INFO] pipeline — Starting model training and evaluation...
+2026-03-17 16:20:22,155 [INFO] models — Data split — train: 800, test: 200, positive rate train: 26.12%, test: 26.00%
+2026-03-17 16:20:22,155 [INFO] models — 
+Training: logistic_regression
+2026-03-17 16:20:22,205 [INFO] models — 
+==================================================
+2026-03-17 16:20:22,206 [INFO] models — Model: logistic_regression
+2026-03-17 16:20:22,206 [INFO] models —   ROC-AUC  : 0.8901
+2026-03-17 16:20:22,206 [INFO] models —   Precision: 0.6061
+2026-03-17 16:20:22,207 [INFO] models —   Recall   : 0.7692
+2026-03-17 16:20:22,208 [INFO] models —   F1-Score : 0.678
+2026-03-17 16:20:22,220 [INFO] models — 
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.91      0.82      0.87       148
+           1       0.61      0.77      0.68        52
+
+    accuracy                           0.81       200
+   macro avg       0.76      0.80      0.77       200
+weighted avg       0.83      0.81      0.82       200
+
+2026-03-17 16:20:22,223 [INFO] models — Confusion Matrix:
+[[122  26]
+ [ 12  40]]
+2026-03-17 16:20:22,226 [INFO] models — Model saved: outputs/models\logistic_regression.pkl
+2026-03-17 16:20:22,227 [INFO] models — 
+Training: gradient_boosting
+2026-03-17 16:20:23,018 [INFO] models — 
+==================================================
+2026-03-17 16:20:23,019 [INFO] models — Model: gradient_boosting
+2026-03-17 16:20:23,019 [INFO] models —   ROC-AUC  : 0.858
+2026-03-17 16:20:23,020 [INFO] models —   Precision: 0.6857
+2026-03-17 16:20:23,020 [INFO] models —   Recall   : 0.4615
+2026-03-17 16:20:23,021 [INFO] models —   F1-Score : 0.5517
+2026-03-17 16:20:23,031 [INFO] models — 
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.83      0.93      0.88       148
+           1       0.69      0.46      0.55        52
+
+    accuracy                           0.81       200
+   macro avg       0.76      0.69      0.71       200
+weighted avg       0.79      0.81      0.79       200
+
+2026-03-17 16:20:23,033 [INFO] models — Confusion Matrix:
+[[137  11]
+ [ 28  24]]
+2026-03-17 16:20:23,043 [INFO] models — Model saved: outputs/models\gradient_boosting.pkl
+2026-03-17 16:20:23,044 [INFO] models — 
+Best model: logistic_regression (ROC-AUC=0.8901)
+2026-03-17 16:20:23,045 [INFO] pipeline — Running predictions on full dataset...
+2026-03-17 16:20:23,053 [ERROR] pipeline — Pipeline failed: Cannot use method 'nlargest' with dtype object
+Traceback (most recent call last):
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\pipeline.py", line 202, in <module>
+    result = run_pipeline(data_path=args.data, n_synthetic=args.n_patients)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\pipeline.py", line 144, in run_pipeline
+    result_df     = run_prediction_pipeline(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\predictor.py", line 174, in run_prediction_pipeline
+    result_df = predict_batch(model, df_processed, df_raw, feature_names)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\predictor.py", line 108, in predict_batch
+    factors = top_factors(model, row, feature_names)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\predictor.py", line 75, in top_factors
+    return weighted.nlargest(top_n).index.tolist()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\venv\Lib\site-packages\pandas\core\series.py", line 4123, in nlargest
+    return selectn.SelectNSeries(self, n=n, keep=keep).nlargest()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\venv\Lib\site-packages\pandas\core\methods\selectn.py", line 73, in nlargest
+    return self.compute("nlargest")
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\venv\Lib\site-packages\pandas\core\methods\selectn.py", line 112, in compute
+    raise TypeError(f"Cannot use method '{method}' with dtype {dtype}")
+TypeError: Cannot use method 'nlargest' with dtype object
+2026-03-17 16:20:56,399 [INFO] pipeline — No data path provided — generating synthetic patient data.
+2026-03-17 16:20:56,508 [INFO] pipeline — Target column present: True
+2026-03-17 16:20:56,509 [INFO] pipeline — Starting preprocessing...
+2026-03-17 16:20:56,510 [INFO] preprocessor — Schema validation passed.
+2026-03-17 16:20:56,524 [INFO] preprocessor — Feature engineering complete.
+2026-03-17 16:20:56,529 [INFO] preprocessor — Encoded gender into columns: ['gender_Female', 'gender_Male', 'gender_Other']
+2026-03-17 16:20:56,545 [INFO] preprocessor — Encoded 'symptoms' into 9 binary columns.
+2026-03-17 16:20:56,562 [INFO] preprocessor — Encoded 'medical_history' into 8 binary columns.
+2026-03-17 16:20:56,578 [INFO] preprocessor — Fitted and applied StandardScaler to ['age', 'blood_pressure', 'heart_rate', 'glucose_level', 'cholesterol', 'health_risk_score', 'bp_hr_ratio', 'glucose_cholesterol_product']
+2026-03-17 16:20:56,578 [INFO] preprocessor — Preprocessing complete. Shape: (1000, 42)
+2026-03-17 16:20:56,581 [INFO] pipeline — Scaler saved to outputs/models\scaler.pkl
+2026-03-17 16:20:56,581 [INFO] pipeline — Starting model training and evaluation...
+2026-03-17 16:20:56,590 [INFO] models — Data split — train: 800, test: 200, positive rate train: 26.12%, test: 26.00%
+2026-03-17 16:20:56,591 [INFO] models — 
+Training: logistic_regression
+2026-03-17 16:20:56,647 [INFO] models — 
+==================================================
+2026-03-17 16:20:56,648 [INFO] models — Model: logistic_regression
+2026-03-17 16:20:56,648 [INFO] models —   ROC-AUC  : 0.8901
+2026-03-17 16:20:56,648 [INFO] models —   Precision: 0.6061
+2026-03-17 16:20:56,649 [INFO] models —   Recall   : 0.7692
+2026-03-17 16:20:56,649 [INFO] models —   F1-Score : 0.678
+2026-03-17 16:20:56,661 [INFO] models — 
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.91      0.82      0.87       148
+           1       0.61      0.77      0.68        52
+
+    accuracy                           0.81       200
+   macro avg       0.76      0.80      0.77       200
+weighted avg       0.83      0.81      0.82       200
+
+2026-03-17 16:20:56,665 [INFO] models — Confusion Matrix:
+[[122  26]
+ [ 12  40]]
+2026-03-17 16:20:56,667 [INFO] models — Model saved: outputs/models\logistic_regression.pkl
+2026-03-17 16:20:56,668 [INFO] models — 
+Training: gradient_boosting
+2026-03-17 16:20:57,937 [INFO] models — 
+==================================================
+2026-03-17 16:20:57,938 [INFO] models — Model: gradient_boosting
+2026-03-17 16:20:57,940 [INFO] models —   ROC-AUC  : 0.858
+2026-03-17 16:20:57,940 [INFO] models —   Precision: 0.6857
+2026-03-17 16:20:57,941 [INFO] models —   Recall   : 0.4615
+2026-03-17 16:20:57,942 [INFO] models —   F1-Score : 0.5517
+2026-03-17 16:20:57,969 [INFO] models — 
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.83      0.93      0.88       148
+           1       0.69      0.46      0.55        52
+
+    accuracy                           0.81       200
+   macro avg       0.76      0.69      0.71       200
+weighted avg       0.79      0.81      0.79       200
+
+2026-03-17 16:20:57,976 [INFO] models — Confusion Matrix:
+[[137  11]
+ [ 28  24]]
+2026-03-17 16:20:57,998 [INFO] models — Model saved: outputs/models\gradient_boosting.pkl
+2026-03-17 16:20:57,999 [INFO] models — 
+Best model: logistic_regression (ROC-AUC=0.8901)
+2026-03-17 16:20:58,005 [INFO] pipeline — Running predictions on full dataset...
+2026-03-17 16:21:02,111 [INFO] predictor — Predictions complete. Risk distribution:
+risk_level
+low       581
+high      260
+medium    159
+2026-03-17 16:21:02,151 [INFO] predictor — Predictions saved to outputs/predictions.json
+2026-03-17 16:21:02,167 [INFO] predictor — High-risk report saved to outputs/high_risk_patients.csv (260 patients)
+2026-03-17 16:21:02,167 [INFO] pipeline — Generating visualizations...
+2026-03-17 16:21:03,161 [INFO] visualizer — Saved visualization: outputs/visualizations\feature_importance_logistic_regression.png
+2026-03-17 16:21:03,596 [INFO] visualizer — Saved visualization: outputs/visualizations\risk_distribution.png
+2026-03-17 16:21:05,097 [INFO] visualizer — Saved visualization: outputs/visualizations\health_indicators_by_risk.png
+2026-03-17 16:21:05,665 [INFO] visualizer — Saved visualization: outputs/visualizations\risk_scatter.png
+2026-03-17 16:21:06,047 [INFO] visualizer — Saved visualization: outputs/visualizations\roc_curves.png
+2026-03-17 16:21:06,761 [INFO] visualizer — Saved visualization: outputs/visualizations\correlation_heatmap.png
+2026-03-17 16:21:06,774 [ERROR] pipeline — Pipeline failed: shape mismatch: objects cannot be broadcast to a single shape.  Mismatch is between arg 0 with shape (2,) and arg 1 with shape (4,).
+Traceback (most recent call last):
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\pipeline.py", line 202, in <module>
+    result = run_pipeline(data_path=args.data, n_synthetic=args.n_patients)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\pipeline.py", line 153, in run_pipeline
+    viz_paths = generate_all_visualizations(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\visualizer.py", line 274, in generate_all_visualizations
+    paths.append(plot_model_metrics(metrics_df))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\visualizer.py", line 237, in plot_model_metrics
+    bars = ax.bar(x + offset, vals, width, label=model_name, color=colors_list[i % len(colors_list)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\venv\Lib\site-packages\matplotlib\__init__.py", line 1524, in inner
+    return func(
+           ^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\venv\Lib\site-packages\matplotlib\axes\_axes.py", line 2583, in bar
+    x, height, width, y, linewidth, hatch = np.broadcast_arrays(
+                                            ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\venv\Lib\site-packages\numpy\lib\_stride_tricks_impl.py", line 577, in broadcast_arrays
+    shape = _broadcast_shape(*args)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ethara\Training\Desease Finding App\disease_prediction\venv\Lib\site-packages\numpy\lib\_stride_tricks_impl.py", line 452, in _broadcast_shape
+    b = np.broadcast(*args[:64])
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: shape mismatch: objects cannot be broadcast to a single shape.  Mismatch is between arg 0 with shape (2,) and arg 1 with shape (4,).
+2026-03-17 16:22:05,974 [INFO] pipeline — No data path provided — generating synthetic patient data.
+2026-03-17 16:22:06,086 [INFO] pipeline — Target column present: True
+2026-03-17 16:22:06,087 [INFO] pipeline — Starting preprocessing...
+2026-03-17 16:22:06,088 [INFO] preprocessor — Schema validation passed.
+2026-03-17 16:22:06,114 [INFO] preprocessor — Feature engineering complete.
+2026-03-17 16:22:06,121 [INFO] preprocessor — Encoded gender into columns: ['gender_Female', 'gender_Male', 'gender_Other']
+2026-03-17 16:22:06,157 [INFO] preprocessor — Encoded 'symptoms' into 9 binary columns.
+2026-03-17 16:22:06,183 [INFO] preprocessor — Encoded 'medical_history' into 8 binary columns.
+2026-03-17 16:22:06,205 [INFO] preprocessor — Fitted and applied StandardScaler to ['age', 'blood_pressure', 'heart_rate', 'glucose_level', 'cholesterol', 'health_risk_score', 'bp_hr_ratio', 'glucose_cholesterol_product']
+2026-03-17 16:22:06,206 [INFO] preprocessor — Preprocessing complete. Shape: (1000, 42)
+2026-03-17 16:22:06,210 [INFO] pipeline — Scaler saved to outputs/models\scaler.pkl
+2026-03-17 16:22:06,210 [INFO] pipeline — Starting model training and evaluation...
+2026-03-17 16:22:06,223 [INFO] models — Data split — train: 800, test: 200, positive rate train: 26.12%, test: 26.00%
+2026-03-17 16:22:06,224 [INFO] models — 
+Training: logistic_regression
+2026-03-17 16:22:06,320 [INFO] models — 
+==================================================
+2026-03-17 16:22:06,321 [INFO] models — Model: logistic_regression
+2026-03-17 16:22:06,321 [INFO] models —   ROC-AUC  : 0.8901
+2026-03-17 16:22:06,322 [INFO] models —   Precision: 0.6061
+2026-03-17 16:22:06,322 [INFO] models —   Recall   : 0.7692
+2026-03-17 16:22:06,323 [INFO] models —   F1-Score : 0.678
+2026-03-17 16:22:06,335 [INFO] models — 
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.91      0.82      0.87       148
+           1       0.61      0.77      0.68        52
+
+    accuracy                           0.81       200
+   macro avg       0.76      0.80      0.77       200
+weighted avg       0.83      0.81      0.82       200
+
+2026-03-17 16:22:06,341 [INFO] models — Confusion Matrix:
+[[122  26]
+ [ 12  40]]
+2026-03-17 16:22:06,343 [INFO] models — Model saved: outputs/models\logistic_regression.pkl
+2026-03-17 16:22:06,344 [INFO] models — 
+Training: gradient_boosting
+2026-03-17 16:22:07,498 [INFO] models — 
+==================================================
+2026-03-17 16:22:07,498 [INFO] models — Model: gradient_boosting
+2026-03-17 16:22:07,499 [INFO] models —   ROC-AUC  : 0.858
+2026-03-17 16:22:07,499 [INFO] models —   Precision: 0.6857
+2026-03-17 16:22:07,500 [INFO] models —   Recall   : 0.4615
+2026-03-17 16:22:07,500 [INFO] models —   F1-Score : 0.5517
+2026-03-17 16:22:07,512 [INFO] models — 
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.83      0.93      0.88       148
+           1       0.69      0.46      0.55        52
+
+    accuracy                           0.81       200
+   macro avg       0.76      0.69      0.71       200
+weighted avg       0.79      0.81      0.79       200
+
+2026-03-17 16:22:07,516 [INFO] models — Confusion Matrix:
+[[137  11]
+ [ 28  24]]
+2026-03-17 16:22:07,526 [INFO] models — Model saved: outputs/models\gradient_boosting.pkl
+2026-03-17 16:22:07,527 [INFO] models — 
+Best model: logistic_regression (ROC-AUC=0.8901)
+2026-03-17 16:22:07,530 [INFO] pipeline — Running predictions on full dataset...
+2026-03-17 16:22:11,346 [INFO] predictor — Predictions complete. Risk distribution:
+risk_level
+low       581
+high      260
+medium    159
+2026-03-17 16:22:11,392 [INFO] predictor — Predictions saved to outputs/predictions.json
+2026-03-17 16:22:11,408 [INFO] predictor — High-risk report saved to outputs/high_risk_patients.csv (260 patients)
+2026-03-17 16:22:11,408 [INFO] pipeline — Generating visualizations...
+2026-03-17 16:22:12,413 [INFO] visualizer — Saved visualization: outputs/visualizations\feature_importance_logistic_regression.png
+2026-03-17 16:22:12,858 [INFO] visualizer — Saved visualization: outputs/visualizations\risk_distribution.png
+2026-03-17 16:22:14,338 [INFO] visualizer — Saved visualization: outputs/visualizations\health_indicators_by_risk.png
+2026-03-17 16:22:14,941 [INFO] visualizer — Saved visualization: outputs/visualizations\risk_scatter.png
+2026-03-17 16:22:15,439 [INFO] visualizer — Saved visualization: outputs/visualizations\roc_curves.png
+2026-03-17 16:22:16,041 [INFO] visualizer — Saved visualization: outputs/visualizations\correlation_heatmap.png
+2026-03-17 16:22:16,473 [INFO] visualizer — Saved visualization: outputs/visualizations\model_metrics_comparison.png
+2026-03-17 16:22:16,474 [INFO] visualizer — Generated 7 visualizations.
+2026-03-17 16:22:16,487 [INFO] pipeline — Pipeline completed successfully.
+2026-03-17 16:22:16,488 [INFO] pipeline — Result summary: {
+  "best_model": "logistic_regression",
+  "metrics": {
+    "roc_auc": {
+      "logistic_regression": 0.8901,
+      "gradient_boosting": 0.858
+    },
+    "precision": {
+      "logistic_regression": 0.6061,
+      "gradient_boosting": 0.6857
+    },
+    "recall": {
+      "logistic_regression": 0.7692,
+      "gradient_boosting": 0.4615
+    },
+    "f1_score": {
+      "logistic_regression": 0.678,
+      "gradient_boosting": 0.5517
+    }
+  },
+  "n_high_risk": 260
+}
